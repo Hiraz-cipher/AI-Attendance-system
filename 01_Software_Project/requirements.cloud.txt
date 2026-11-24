@@ -1,0 +1,5 @@
+Flask>=3.0,<4
+Werkzeug>=3.0,<4
+firebase-admin
+gunicorn>=22
+tzdata

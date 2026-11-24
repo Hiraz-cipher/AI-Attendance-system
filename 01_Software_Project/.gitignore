@@ -1,0 +1,40 @@
+# Private station data and accounts. Never commit these.
+*.db
+*.db-*
+*.sqlite*
+*.bak
+attendance.csv
+dataset/
+Models/eval_data/
+Models/trained_models/
+*.pkl
+*.joblib
+*.h5
+*.hdf5
+*.pt
+*.task
+# External credentials and local configuration
+.env
+.env.*
+!.env.example
+*service-account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+firebase-credentials*
+credentials*.json
+*.pem
+*.key
+# Runtime and backups
+.venv/
+venv/
+__pycache__/
+*.pyc
+ui_backups/
+dashboard_backups/
+.firebase/
+.project-ml/
+.project-weights/
+node_modules/
+.git/
+
+product_backups/

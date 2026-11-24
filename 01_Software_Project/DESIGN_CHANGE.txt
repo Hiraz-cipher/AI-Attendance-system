@@ -1,0 +1,30 @@
+Product UI and student profiles -- 24 November 2026
+
+User-authorised changes: remove research functions from the software product,
+replace the always-visible sidebar student list with a Students destination, add
+clickable student profiles and improve imagery/motion without adding complexity.
+
+Product source omits the experiment scripts/results and liveness challenge pilot.
+The original research source and results remain in the earlier source package;
+existing user research files are never deleted by the update installer.
+The live recognition model, physical camera, registration capture, liveness rules,
+SQLite offline store and Firestore sync remain. Original research data/results are
+not modified. Pilot routes return 404 in the product build and the pilot is not
+loaded by the product runtime.
+
+Students/profile endpoints require Management. Profiles show only existing facts:
+name, current-gallery versus historical status, registered photo count when known,
+attendance totals/recorded-date coverage, first/latest check-ins, history, filtered
+CSV and locally protected registration photos. No student numbers, email addresses,
+courses, birth dates or contact details are invented. No new face photo is uploaded
+to Firestore; online profiles use initials and a station-only photo explanation.
+
+Stable profile IDs are SHA-256 identifiers derived from existing exact names, not
+new student numbers. Historical aliases remain distinct. Local photo resolution is
+restricted to a real gallery child folder and permitted image filenames/indices;
+all image responses require Management and use private/no-store caching.
+
+Registered names/photo counts sync as metadata in the existing students collection.
+A photo-count change invalidates the metadata signature; no gallery bytes are sent.
+The source package is a product build; the patch installer changes affected source
+files and backs them up. It neither replaces private data nor deletes research files.

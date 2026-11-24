@@ -1,0 +1,47 @@
+{% from '_icons.html' import icon %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06457F">
+<title>{% block title %}Overview{% endblock %} · Attend</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='20261124-product2') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='students.css', v='20261124-product2') }}">
+{% block extra_head %}{% endblock %}
+</head>
+<body data-ui-version="2026.11.24-product2">
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<div class="layout">
+<aside class="sidebar" id="mainSidebar" aria-label="Main navigation">
+  <a class="brand" href="{{ url_for('mark_attendance_page') if session.role == 'security' else url_for('index') }}"><span class="brand-symbol">{{ icon('shield',26) }}</span><span><strong>attend<span class="brand-period">.</span></strong><small>UNIVERSITY ATTENDANCE</small></span></a>
+  <button class="sidebar-close icon-button" aria-label="Close navigation">{{ icon('close') }}</button>
+  <span class="sidebar__label">WORKSPACE</span>
+  <nav class="sidebar__nav">
+  {% if session.role == 'management' %}<a href="{{ url_for('index') }}" class="nav-item {{ 'nav-item--active' if active_page == 'overview' else '' }}" {% if active_page == 'overview' %}aria-current="page"{% endif %}>{{ icon('grid') }}<span>Overview</span></a>{% endif %}
+  <a href="{{ url_for('mark_attendance_page') }}" class="nav-item {{ 'nav-item--active' if active_page == 'mark' else '' }}" {% if active_page == 'mark' %}aria-current="page"{% endif %}>{{ icon('camera') }}<span>Mark attendance</span></a>
+  <a href="{{ url_for('register_page') }}" class="nav-item {{ 'nav-item--active' if active_page == 'register' else '' }}" {% if active_page == 'register' %}aria-current="page"{% endif %}>{{ icon('users') }}<span>Add student</span></a>
+  {% if session.role == 'management' %}
+  <a href="{{ url_for('students.directory_page') }}" class="nav-item {{ 'nav-item--active' if active_page == 'students' else '' }}" {% if active_page == 'students' %}aria-current="page"{% endif %}>{{ icon('users') }}<span>Students</span></a>
+  <a href="{{ url_for('log_page') }}" class="nav-item {{ 'nav-item--active' if active_page == 'log' else '' }}" {% if active_page == 'log' %}aria-current="page"{% endif %}>{{ icon('list') }}<span>Attendance log</span></a>
+  <a href="{{ url_for('analytics_page') }}" class="nav-item {{ 'nav-item--active' if active_page == 'analytics' else '' }}" {% if active_page == 'analytics' %}aria-current="page"{% endif %}>{{ icon('chart') }}<span>Analytics dashboard</span></a>
+  <a href="{{ url_for('eligibility_page') }}" class="nav-item {{ 'nav-item--active' if active_page == 'eligibility' else '' }}" {% if active_page == 'eligibility' %}aria-current="page"{% endif %}>{{ icon('calendar') }}<span>Attendance threshold</span></a>
+  <a href="{{ url_for('reports_page') }}" class="nav-item {{ 'nav-item--active' if active_page == 'reports' else '' }}" {% if active_page == 'reports' %}aria-current="page"{% endif %}>{{ icon('download') }}<span>Reports & exports</span></a>
+  {% endif %}
+  </nav>
+  <div class="sidebar-footer"><button class="theme-switch"><span>{{ icon('moon',18) }} Dark appearance</span><span class="theme-switch__track"><span class="theme-switch__thumb"></span></span></button><div class="account"><span class="avatar">{{ session.username[:1]|upper }}</span><div><strong>{{ session.username }}</strong><small>{{ 'Management' if session.role == 'management' else 'Gate security' }}</small></div><a href="{{ url_for('logout') }}" class="signout" aria-label="Sign out" title="Sign out">{{ icon('logout',18) }}</a></div></div>
+</aside>
+<button class="sidebar-backdrop" aria-label="Close navigation" tabindex="-1"></button>
+<div class="main-wrap">
+<header class="topbar"><button class="menu-toggle icon-button" aria-label="Open navigation" aria-controls="mainSidebar" aria-expanded="false">{{ icon('menu') }}</button><div class="breadcrumb"><span>Workspace</span><span class="crumb-divider">/</span><span class="breadcrumb__current">{% block breadcrumb %}Overview{% endblock %}</span></div><div class="topbar-right"><span class="date-label" id="todayDate"></span><span class="clock" id="clock"></span><span class="topbar-avatar" aria-hidden="true">{{ session.username[:1]|upper }}</span></div></header>
+<main class="main" id="mainContent" tabindex="-1">{% block content %}{% endblock %}</main>
+<footer class="page-footer"><span>Attend · Intelligent attendance management</span>{% if session.role == 'management' %}<span class="cloud-state">{{ icon('cloud',15) }}<span id="cloudSyncStatus" role="status">Checking cloud status…</span></span>{% else %}<span>Gate security workspace</span>{% endif %}</footer>
+</div></div>
+<div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+{% block fab %}{% endblock %}
+{% if active_page == 'analytics' %}<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>{% endif %}
+<script src="{{ url_for('static', filename='theme.js', v='20261124-ui2') }}"></script>
+<script src="{{ url_for('static', filename='shared.js', v='20261124-product2') }}"></script>
+<script src="{{ url_for('static', filename='ui.js', v='20261124-product2') }}"></script>
+{% block extra_scripts %}{% endblock %}
+</body></html>

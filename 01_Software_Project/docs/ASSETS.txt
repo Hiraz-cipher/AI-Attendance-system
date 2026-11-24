@@ -1,0 +1,30 @@
+ORIGINAL DECORATIVE ARTWORK
+static/images/attendance-illustration.webp
+Original generated artwork made for this attendance-interface redesign, then
+resized to 800px and compressed to WebP (about 24KB). It represents an anonymous
+student and is not an actual user photo or verification result.
+
+Generation prompt:
+A sophisticated editorial 3D illustration for a university attendance app: modern
+university archway, translucent blue portrait card with an anonymous student bust,
+a check-mark tile and soft orbital arcs. Frosted glass and matte ceramic, gentle
+shadows, simple centred composition. Palette #0474C4, #5379AE, #A8C4EC, #06457F,
+#262B40 and white. Pale ice-blue background. No text, logos or realistic face.
+
+OTHER ASSETS
+static/uwl-logo.png is the existing university logo supplied in the project.
+Inline SVG icons in templates/_icons.html are authored for this interface.
+The report-page graphic is an original code-native illustration.
+Chart.js 4.4.0 is the same version referenced by the previous project. It is now
+included locally in static/vendor/chart.umd.min.js for use without a CDN request.
+Its MIT license is included alongside it as Chart.LICENSE.md.
+No remote image, font or icon request is needed by the delivered templates.
+
+STUDENTS ILLUSTRATION
+static/images/student-records.webp is original decorative artwork generated for
+this product update, optimised to a 1000px-wide WebP of about 27KB. Prompt: premium
+3D blue student-record folder, anonymous abstract profile cards, small calendar
+and check tile, frosted glass/ceramic, navy/cobalt/powder-blue palette, pale blue
+background, landscape composition, no text/logos or realistic human faces.
+Real profile thumbnails, when present, come from the protected local gallery and
+are not included in this source package or uploaded by Firestore sync.

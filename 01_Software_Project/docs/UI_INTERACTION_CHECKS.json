@@ -1,0 +1,29 @@
+{
+  "method": "DOM interaction checks with simulated API responses; no real browser/camera measurements",
+  "results": [
+    {
+      "name": "Directory defaults to current gallery with clickable profile cards",
+      "status": "pass"
+    },
+    {
+      "name": "Search and historical/all filters affect only the Students page",
+      "status": "pass"
+    },
+    {
+      "name": "Profile renders actual facts and date changes invalidate export",
+      "status": "pass"
+    },
+    {
+      "name": "Profile empty periods show no invented coverage or attendance",
+      "status": "pass"
+    },
+    {
+      "name": "Names are rendered as text and cannot inject image elements",
+      "status": "pass"
+    },
+    {
+      "name": "Profile network failure prevents stale exports",
+      "status": "pass"
+    }
+  ]
+}

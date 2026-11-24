@@ -1,0 +1,3 @@
+-r ../01_Software_Project/requirements.txt
+ultralytics
+# Reuse your working ML environment; install missing research dependencies only.

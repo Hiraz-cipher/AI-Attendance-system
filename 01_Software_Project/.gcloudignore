@@ -1,0 +1,14 @@
+# Upload only the cloud image's source; exclude all local/private station data.
+**
+!Dockerfile
+!requirements.cloud.txt
+!cloud_app.py
+!cloud_entry.py
+!cloud_store.py
+!auth.py
+!students.py
+!dashboard_analytics.py
+!templates/
+!templates/**
+!static/
+!static/**

@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block title %}Mark attendance{% endblock %}{% block breadcrumb %}Mark attendance{% endblock %}
+{% block content %}{% include '_attendance_content.html' %}{% endblock %}
+{% block extra_scripts %}<script src="{{ url_for('static', filename='attendance.js', v='20261124-ui2') }}"></script>{% endblock %}

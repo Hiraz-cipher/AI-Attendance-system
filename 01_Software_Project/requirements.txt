@@ -1,0 +1,14 @@
+# Local camera station; keep your existing working Python 3.12 environment.
+Flask>=3.0,<4
+Werkzeug>=3.0,<4
+opencv-python>=4.8,<5
+deepface
+pandas
+numpy
+tf-keras
+mediapipe>=0.10
+scikit-learn
+matplotlib
+joblib
+firebase-admin
+# Optional detector experiment only: pip install ultralytics

@@ -1,0 +1,20 @@
+{
+  "camera_stream.py": {
+    "unchanged": true,
+    "sha256": "19bc974a254fd46f64d4d07744558d618e962279ca21d6baee04679cac0332b1"
+  },
+  "face_engine.py": {
+    "unchanged": true,
+    "sha256": "91149c1267be1716a696b54fc6b181604c26c0e8c6e9451df6993aafc4331cd6"
+  },
+  "liveness.py": {
+    "unchanged": true,
+    "sha256": "f262623d05da7a4eefea79eef9176d70e26b074d5ac074cd3117944048bb1614"
+  },
+  "app_function_changes": [],
+  "removed_app_functions": [
+    "generate_liveness_pilot_frames",
+    "liveness_pilot_feed",
+    "liveness_pilot_page"
+  ]
+}

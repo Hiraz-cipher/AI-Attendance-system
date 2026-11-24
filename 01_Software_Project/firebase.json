@@ -1,0 +1,8 @@
+{
+  "hosting": {
+    "public": "hosting",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [{"source": "**", "run": {"serviceId": "attend-portal", "region": "asia-south1"}}]
+  },
+  "firestore": {"rules": "firestore.rules"}
+}
