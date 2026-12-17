@@ -16,7 +16,7 @@ from datetime import datetime, timedelta
 from flask import Flask, render_template, Response, jsonify, send_file, request, session, redirect, url_for
 
 from face_engine import FaceEngine
-from liveness import LivenessDetector
+from challenge_liveness import ChallengeLivenessDetector as LivenessDetector
 from camera_stream import CameraStream, parse_source
 from auth import init_users_table, seed_default_users, verify_login, login_required, role_required
 from firebase_sync import init_firebase, status as sync_status, stop_sync
@@ -24,11 +24,12 @@ from storage import initialize, record
 from verification import VerificationGuard, VerificationSchedule
 from analysis_worker import AnalysisWorker
 from analysis_status import AnalysisStatus
+from analysis_frames import prepare_analysis_frame, detection_min_size, source_face_crop
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 os.chdir(BASE_DIR)
 app = Flask(__name__)
-UI_VERSION = "2026.11.24-liveness-speed1"
+UI_VERSION = "2026.12.08-active-challenge3-turn-feedback"
 analysis_status = AnalysisStatus()
 
 @app.after_request
@@ -52,6 +53,7 @@ DATASET_DIR = "dataset"
 DB_FILE = "attendance.db"
 MODEL_NAME = "VGG-Face"
 RECOGNITION_INTERVAL = 2.0  # seconds between recognition attempts per stream
+ANALYSIS_MAX_EDGE = int(os.environ.get("ATTENDANCE_ANALYSIS_MAX_EDGE", "640"))
 
 # Camera source: either an integer index for a locally plugged-in webcam (0, 1, 2...),
 # or a string URL to stream from a phone camera app (e.g. IP Webcam on Android).
@@ -104,11 +106,24 @@ def camera_placeholder(message="Camera unavailable - check phone connection"):
     return b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + buffer.tobytes() + b"\r\n" if ok else b""
 
 
+def attendance_prompt(detector, prompt):
+    """Show when a prompted action can be accepted by the existing challenge."""
+    challenge = detector.challenge
+    if getattr(challenge, "phase", None) != "action":
+        return prompt
+    label, separator, instruction = prompt.partition(": ")
+    if not separator or not instruction:
+        return prompt
+    if getattr(challenge, "action_armed", None) is True:
+        return f"{label}: READY — {instruction}"
+    return f"{label}: GET READY — look straight, eyes open"
+
+
 def generate_analysis_frames():
     """Analyse fresh frames; the separate preview handles all JPEG rendering.
 
     After initial identification, sample liveness without repeated CNN stalls.
-    A fresh signal triggers identity confirmation immediately. This preserves
+    A completed random challenge triggers identity confirmation. This preserves
     VerificationGuard: liveness collected for a changed/unknown face never
     becomes an accepted attendance decision for the old identity.
     """
@@ -135,7 +150,9 @@ def generate_analysis_frames():
                 time.sleep(0.5)
                 continue
 
-            faces = engine.detect_faces(frame)
+            analysis_frame = prepare_analysis_frame(frame, ANALYSIS_MAX_EDGE)
+            faces = engine.detect_faces(
+                analysis_frame, min_size=detection_min_size(frame, analysis_frame))
             # Do not spend a landmark pass on absent/ambiguous faces. The
             # registered-identity and fresh-liveness state must both be reset.
             if len(faces) != 1:
@@ -158,9 +175,8 @@ def generate_analysis_frames():
 
             live_status = liveness.process(frame)
             if schedule.due(live_status, time.monotonic()):
-                x, y, w, h = faces[0]
                 analysis_status.update("Recognising face - please wait")
-                name = engine.identify(frame[y:y + h, x:x + w])
+                name = engine.identify(source_face_crop(frame, analysis_frame, faces[0]))
                 verified = guard.check(name, live_status, liveness)
                 schedule.completed(name, verified, time.monotonic())
                 recognition_error = getattr(engine, "last_error", None)
@@ -168,12 +184,16 @@ def generate_analysis_frames():
                     inserted = mark_attendance(name)
                     result = "Attendance saved" if inserted else "Already recorded today"
                     analysis_status.update("Face check completed", result=f"{name}: {result}")
+                    # A completed interaction authorizes exactly one decision.
+                    guard.clear(liveness)
                 elif name:
-                    analysis_status.update("Blink or turn naturally for a fresh liveness check", result=f"Recognised: {name}; liveness not yet verified")
+                    analysis_status.update(attendance_prompt(liveness, liveness.challenge.prompt()), result=f"Recognised: {name}; challenge not yet verified")
                 elif recognition_error:
                     analysis_status.update("Recognition error - see terminal", result=recognition_error)
                 else:
                     analysis_status.update("No registered match found", result="Unknown person; attendance not recorded")
+            elif guard.identity:
+                analysis_status.update(attendance_prompt(liveness, live_status['challenge_prompt']))
             # AnalysisWorker consumes this control yield. The user always sees
             # generate_frames(), which reads and encodes the fresh raw preview.
             yield b""

@@ -1,63 +1,47 @@
-# Attend software product
+# AI Attendance System — pilot source
 
-The camera-station attendance app, management dashboard and clickable student
-profiles, with the approved blue UI, optimised artwork and purposeful animation.
-Research experiments, research results and the challenge pilot are kept outside
-this product source. The earlier research package remains available separately.
+Build: `2026.12.08-active-challenge3-turn-feedback`  
+Researcher: Mohommed Hiras
 
-## Install or update
+This source matches the build used in the 12 December liveness pilot. The Windows
+camera station uses Flask, OpenCV, DeepFace, MediaPipe and SQLite, with optional
+Firestore synchronisation. The historical experiments and report are held separately.
 
-Read START_HERE.txt. APPLY_PRODUCT_UPDATE.bat updates an existing working build
-with a backup. For a clean product copy, IMPORT_CURRENT_DATA.bat copies your current
-private operational records/accounts/gallery locally; START_LOCAL_STATION.bat then
-launches the app in your existing working Python environment. Keep your existing
-camera-source environment setting. The archive contains no personal database,
-registered faces, keys, virtual environment or private model artifacts.
+[GitHub repository](https://github.com/Hiraz-cipher/AI-Attendance-system)  
+The application is in `01_Software_Project`. The separate research source is in
+`02_Research_and_Models`.
 
-## Product navigation
+## Run the Windows camera station
 
-Management: Overview, Mark attendance, Add student, Students, Attendance log,
-Analytics dashboard, Attendance threshold, Reports and account/theme controls.
-Gate security retains its registration/attendance permissions.
+1. Clone or download this repository and open `01_Software_Project` in Command Prompt.
+2. Use a working Python 3.12 environment. For a new environment, run:
 
-Students has search, sorting, current-gallery and explicit historical/all-profile
-filters. A profile contains actual registered facts, monthly activity, date-filtered
-attendance history, per-student CSV export and protected local photo previews.
-There is no always-visible sidebar student list. Names in logs/analytics also link
-to profiles. No uncollected student ID/contact/course fields are invented. Coverage
-uses recorded campus dates, not scheduled classes or official exam eligibility.
+   ```bat
+   py -3.12 -m venv .venv
+   .venv\Scripts\python.exe -m pip install -r requirements.txt
+   ```
 
-## Firebase and GitHub
+3. The station defaults to camera index 1. If it opens the wrong camera, run
+   `set CAM_SOURCE=0` in the same Command Prompt for a typical built-in webcam.
+   Use the camera index that works on your station.
+4. Run `START_LOCAL_STATION.bat` and open `http://127.0.0.1:5000`.
+   The first run may require internet access for pretrained model assets.
+   An empty install creates a local SQLite database and displays test-account
+   details in the terminal. Use the supplied user-management script to change
+   starter passwords before making the app available beyond local testing.
+5. Register a consenting test user through the application to build a fresh local
+   gallery. Restart verification from a clear camera view for each attempt.
 
-For the current Spark setup, run the software locally and use Firestore for shared
-records and name/photo-count metadata. Face images are never uploaded by sync.
-SQLite stays on the laptop for reliable offline recording/retries. Follow
-docs/FIREBASE_SETUP.md. The optional cloud portal/deployment files remain for a
-future billing-enabled Cloud Run setup; Spark cannot execute that cloud service.
+For optional cloud sync, run `START_WITH_FIREBASE.bat` with your Firebase project
+ID and a service-account file stored outside this source folder. Local recording
+works with SQLite, and Firebase credentials are supplied by the operator.
 
-Use .gitignore and tools/check_source_package.py before committing source. Do not
-commit the private gallery, database, key files or backup directories. No GitHub
-repository, Firebase resources or real records were modified by preparing this ZIP.
+This software folder contains application code, templates, static assets,
+dependency specifications and tests. Source files exclude participant images, signed consent forms,
+attendance databases, model caches and Firebase service-account files.
 
-## Source layout
+## Pilot source checks
 
-- app.py and runtime modules: local camera and attendance service
-- students.py: management-only directory, profile/history/export/photo APIs
-- dashboard_analytics.py: management filters and analytics
-- templates/ and static/: product UI and original optimised images
-- cloud_app.py/cloud_store.py: optional Firestore-backed online portal
-- tests/: software unit/API/permission checks on disposable data
-- tools/: private operational data import, Firestore setup and source checks
-- docs/, deploy/, Firebase/Docker files: architecture and setup guidance
-
-Live recognition remains pretrained VGG-Face, Haar and the unchanged liveness rule.
-Run tests with your working environment:
-
-```powershell
-python -m unittest discover -s tests -p "test_*.py" -v
-python tests/flask_smoke.py
-python tests/application_checks.py
-```
-
-Tests simulate hardware/model/cloud responses where stated. Real browser/camera,
-Firebase delivery and final on-device checks are still required; see docs/VALIDATION.md.
+The source was checked for Python and JavaScript syntax. Eighteen bundled
+hardware-independent tests passed. A live camera or Firestore run was outside
+the packaging checks.

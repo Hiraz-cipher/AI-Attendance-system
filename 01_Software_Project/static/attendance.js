@@ -33,6 +33,7 @@
       let label = 'Face the camera', state = 'waiting';
       if (/unavailable|error|failed|only one|no registered match/i.test(current)) { label = /no registered match/i.test(current) ? 'No registered match' : 'Let’s check the camera'; state = 'error'; }
       else if (/recognising/i.test(current)) { label = 'Recognising your face'; state = 'scanning'; }
+      else if (/^challenge/i.test(current)) { label = 'Follow the on-screen instruction'; state = 'scanning'; }
       else if (/blink|turn naturally/i.test(current)) { label = 'Now blink or turn naturally'; state = 'scanning'; }
       // A historical success never overrides the current person's wait/error state.
       else if (saved && current === 'Face check completed' && !stale) { label = /Already recorded today$/.test(data.last_result) ? 'Already checked in today' : 'Attendance recorded'; state = 'success'; }
@@ -53,7 +54,7 @@
       panel.dataset.state = 'error';setText(title,'Connection interrupted');
       setText(message,'Check that the server is running. We’ll reconnect automatically.');
       resultBox.hidden = true;viewfinder.classList.remove('is-scanning');symbol.innerHTML = initialSymbol;
-    } finally { inFlight=false; if (!stopped) timer = setTimeout(poll, 1000); }
+    } finally { inFlight=false; if (!stopped) timer = setTimeout(poll, 250); }
   }
   document.addEventListener('visibilitychange', () => { clearTimeout(timer); if (!document.hidden) poll(); });
   window.addEventListener('pagehide', () => { stopped=true;clearTimeout(timer);camera.removeAttribute('src'); });

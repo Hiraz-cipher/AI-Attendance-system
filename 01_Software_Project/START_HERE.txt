@@ -1,43 +1,10 @@
-TWO-FOLDER FINAL YEAR PROJECT
+AI ATTENDANCE SYSTEM
 
-01_Software_Project = running attendance product, Students/profiles and dashboard.
-02_Research_and_Models = experiments, original captured data/results and report drafts.
+12 December pilot build: 2026.12.08-active-challenge3-turn-feedback
 
-FOR GITHUB: read GITHUB_START_HERE.md. Initialise Git in the parent containing both folders.
-FOR FIREBASE SPARK: read FIREBASE_SPARK_START_HERE.md. Run commands INSIDE this software folder.
-FOR RESEARCH: open ../02_Research_and_Models/README.md. Research never appears in the product menu.
+Open README.md for Windows setup and use START_LOCAL_STATION.bat from
+01_Software_Project. Run it in a new local folder or back up your existing
+station data before replacing its source.
 
-ATTEND PRODUCT -- STUDENTS AND PROFILES
-
-QUICKEST UPDATE TO YOUR CURRENT WORKING PROJECT
-1. Stop the app with Ctrl+C and extract this ZIP to its own folder.
-2. Run APPLY_PRODUCT_UPDATE.bat from that extracted folder.
-3. Paste the path to your CURRENT working project containing app.py.
-4. The installer backs up affected files under product_backups in your project.
-5. Start the app normally and press Ctrl+F5. Sign in as Management.
-6. Open Students, search for a person, then click their profile card.
-
-The sidebar no longer displays student names or research navigation. Student names
-in logs/analytics also open the matching profile. Research routes are removed from
-the product app; previous research files are preserved on disk. Camera, recognition,
-attendance data, gallery images and credentials are not replaced by the installer.
-
-FOR A CLEAN PRODUCT FOLDER
-This archive is also the complete product source, with no experiment directory or
-research results. Extract to a new folder, run IMPORT_CURRENT_DATA.bat, paste your
-previous working folder path, then START_LOCAL_STATION.bat. Only private operational
-data/gallery/model-task cache are imported, not research captures or experiments.
-
-Student profiles show actual name, gallery status/photo count, first/latest check-in,
-recorded days, recorded-date coverage, filtered history, monthly activity and CSV.
-Up to eight private photo previews are available only to Management on the station.
-No student numbers, courses, birth dates or emails are fabricated.
-
-RESTORE AN UPDATE
-From this extracted folder:
-  python apply_product_update.py --restore "FULL_PATH_TO_PRODUCT_BACKUP_TIMESTAMP"
-Restore refuses to discard files edited after the update.
-
-Your Firebase setup and Spark decision remain unchanged. Continue Firebase setup
-after checking the product locally; no cloud deployment or database migration was
-performed by preparing this ZIP.
+The older product-update scripts apply to the earlier dashboard handover.
+Use the setup steps in README.md for this pilot revision.

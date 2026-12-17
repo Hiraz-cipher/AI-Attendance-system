@@ -12,7 +12,8 @@ class VerificationGuard:
             self.clear(detector)
             self.identity = name
             return False
-        return bool(status.get('face_found') and status.get('is_live'))
+        fresh = getattr(detector, 'verification_valid', lambda: True)
+        return bool(status.get('face_found') and status.get('is_live') and fresh())
 
 
 class VerificationSchedule:
